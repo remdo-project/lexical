@@ -48,7 +48,6 @@ import {
   hasOwnStaticMethod,
   markNodesWithTypesAsDirty,
 } from './LexicalUtils';
-import {RemdoState} from './RemdoState';
 import {ArtificialNode__DO_NOT_USE} from './nodes/ArtificialNode';
 import {$isDecoratorNode, DecoratorNode} from './nodes/LexicalDecoratorNode';
 import {LineBreakNode} from './nodes/LexicalLineBreakNode';
@@ -648,9 +647,6 @@ export class LexicalEditor {
   /** The version with build identifiers for this editor (since 0.17.1) */
   static version: string | undefined;
 
-  //remdo customizations
-  _remdoState: RemdoState;
-
   /** @internal */
   _headless: boolean;
   /** @internal */
@@ -724,8 +720,6 @@ export class LexicalEditor {
     createEditorArgs?: CreateEditorArgs,
   ) {
     this._createEditorArgs = createEditorArgs;
-    //remdo customizations
-    this._remdoState = new RemdoState();
     this._parentEditor = parentEditor;
     // The root element associated with this editor
     this._rootElement = null;
